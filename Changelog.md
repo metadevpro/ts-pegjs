@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 4.2.5
+
+- Fixed #136 by PR #146 Infer a tuple for sequences with multiple plucks- #146⁠ by @102508jin
+- Updated libs to remove vulnerable versions.
+
 ## Version 4.2.4
 
 - Updated libs to remove vulnerable versions.
