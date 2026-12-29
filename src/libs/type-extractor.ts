@@ -319,13 +319,13 @@ export class TypeExtractor {
       case 'choice':
         return formatUnionType(expr.alternatives.map((e) => `(${this.getTypeForExpression(e)})`));
       case 'sequence': {
-        // If a sequence has a pluck operator, the type is the type
-        // of that item. Otherwise, the type is an array of all items
-        const pickedElement = expr.elements.find((e) => e.type === 'labeled' && e.pick);
-        if (pickedElement) {
-          return this.getTypeForExpression(pickedElement);
+        // Peggy unwraps a single pluck and returns multiple plucks as a tuple.
+        const picked = expr.elements.filter((e) => e.type === 'labeled' && e.pick);
+        if (picked.length === 1) {
+          return this.getTypeForExpression(picked[0]);
         }
-        return `[ ${expr.elements.map((e) => this.getTypeForExpression(e)).join(' , ')} ]`;
+        const elements = picked.length ? picked : expr.elements;
+        return `[ ${elements.map((e) => this.getTypeForExpression(e)).join(' , ')} ]`;
       }
       case 'simple_and':
       case 'simple_not':

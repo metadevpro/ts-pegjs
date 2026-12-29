@@ -119,6 +119,16 @@ describe('Basic Type Extraction', () => {
     typeExtractor.getTypes();
     expect(typeExtractor.typeCache.get('Start')).toEqual(`type Start = "b"`);
   });
+  it('returns a tuple of all plucked elements in order', () => {
+    const typeExtractor = new TypeExtractor(`Expression = @"1" @"2"`);
+    typeExtractor.getTypes();
+    expect(typeExtractor.typeCache.get('Expression')).toEqual(`type Expression = ["1", "2"]`);
+  });
+  it('omits unpicked elements from a tuple of multiple plucks', () => {
+    const typeExtractor = new TypeExtractor(`Start = "(" @"a" "," @[0-9] ")"`);
+    typeExtractor.getTypes();
+    expect(typeExtractor.typeCache.get('Start')).toEqual(`type Start = ["a", string]`);
+  });
   it('can create type from simple return type', () => {
     const typeExtractor = new TypeExtractor(`Start = x:"a" { return x; }`);
     typeExtractor.getTypes();
